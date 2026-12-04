@@ -580,16 +580,23 @@ const YAWMI_RATINGS = {
   /* التطبيق مش متثبت: بدل ما ينزّل 74 ميجا تاني، الصفحة بتقول الحقيقة
      وتوجّه للتحميل. الحالة دي بتيجي من browser_fallback_url بتاع intent. */
   /* الزرار ليه حالتين بس: تنزيل، وافتح التطبيق. */
+  /* الأيقونات SVG: خاصية hidden مابتأثرش عليها، فلازم السمة نفسها. */
+  function setIcon(open) {
+    if (icDl) {
+      if (open) { icDl.setAttribute("hidden", ""); } else { icDl.removeAttribute("hidden"); }
+    }
+    if (icOpen) {
+      if (open) { icOpen.removeAttribute("hidden"); } else { icOpen.setAttribute("hidden", ""); }
+    }
+  }
   function setDownload() {
     if (label) label.textContent = "تنزيل";
-    if (icDl) icDl.hidden = false;
-    if (icOpen) icOpen.hidden = true;
+    setIcon(false);
     if (primary) primary.setAttribute("href", YAWMI_APK_URL);
   }
   function setOpen() {
     if (label) label.textContent = "افتح التطبيق";
-    if (icDl) icDl.hidden = true;
-    if (icOpen) icOpen.hidden = false;
+    setIcon(true);
     if (primary) primary.setAttribute("href", intentUrl(fallbackUrl));
   }
 
