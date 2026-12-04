@@ -114,19 +114,10 @@ a{color:inherit}
 .install:active{transform:scale(.99)}
 .install svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .install .ic[hidden]{display:none}
-.update-link{
-  flex:0 0 auto;display:flex;align-items:center;justify-content:center;white-space:nowrap;
-  min-height:50px;padding:0 18px;text-decoration:none;
-  color:var(--outline);border:1px solid var(--line);border-radius:999px;
-  font-family:var(--font-head);font-weight:700;font-size:14px;
-  transition:background .15s ease;
-}
-.update-link:hover{background:var(--card-2)}
-.update-link[hidden]{display:none!important}
-.install:focus-visible,.update-link:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
+.install:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
 @media (max-width:359px){
   .actions{flex-direction:column}
-  .install,.update-link{flex:0 0 auto;width:100%}
+  .install{flex:0 0 auto;width:100%}
 }
 .apk-msg{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--heading);font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 .apk-msg[hidden]{display:none!important}
@@ -356,7 +347,7 @@ const YAWMI_RATINGS = {
       </div>
 
       <div class="actions">
-        <!-- زرار واحد أساسي: تثبيت أول مرة، وبعد كده افتح التطبيق على أندرويد.
+        <!-- زرار واحد أساسي: تنزيل أول مرة، وبعد كده افتح التطبيق على أندرويد.
              الفتح بيستخدم intent:// مع browser_fallback_url للـ APK، فلو
              التطبيق مش متثبت على الجهاز التحميل بيبدأ بدل رسالة خطأ.
              نوع الملف (application/vnd.android.package-archive) بيحدده
@@ -364,9 +355,8 @@ const YAWMI_RATINGS = {
         <a class="install" id="apk-primary" href="https://example.com/yawmi.apk" type="application/vnd.android.package-archive">
           <svg class="ic" id="ic-dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="m7.8 10.2 4.2 4.2 4.2-4.2"/><path d="M5 19h14"/></svg>
           <svg class="ic" id="ic-open" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>
-          <span id="apk-primary-label">تثبيت</span>
+          <span id="apk-primary-label">تنزيل</span>
         </a>
-        <a class="update-link" id="apk-update" href="https://example.com/yawmi.apk" hidden>تحديث</a>
       </div>
       <p class="apk-msg" id="apk-msg" role="status" hidden>ملف التطبيق لم يُنشر بعد. سيبدأ التحميل من هنا بمجرد رفع الملف النهائي.</p>
     </div>
@@ -552,12 +542,14 @@ const YAWMI_RATINGS = {
 (function () {
   var primary = document.getElementById("apk-primary");
   var label   = document.getElementById("apk-primary-label");
-  var update  = document.getElementById("apk-update");
   var icDl    = document.getElementById("ic-dl");
   var icOpen  = document.getElementById("ic-open");
   var msg     = document.getElementById("apk-msg");
   var note    = document.getElementById("apk-note");
   var KEY     = "yawmi.downloaded";
+  /* لو التطبيق مش متثبت على الجهاز، المسار ده هو اللي يفتح بدل تحميل APK تاني. */
+  var NOT_INSTALLED = "#not-installed";
+  var fallbackUrl = location.origin + location.pathname + NOT_INSTALLED;
   var isAndroid = /Android/i.test(navigator.userAgent);
   var seen = false;
   try { seen = window.localStorage.getItem(KEY) === "1"; } catch (err) {}
@@ -572,7 +564,6 @@ const YAWMI_RATINGS = {
   if (!YAWMI_APK_READY) {
     if (note) note.hidden = true;
     if (msg) msg.hidden = false;
-    if (update) update.hidden = true;
     if (primary) {
       primary.setAttribute("aria-disabled", "true");
       primary.addEventListener("click", function (e) {
@@ -586,22 +577,44 @@ const YAWMI_RATINGS = {
     return;
   }
 
-  if (update) {
-    update.hidden = false;
-    update.setAttribute("href", YAWMI_APK_URL);
+  /* التطبيق مش متثبت: بدل ما ينزّل 74 ميجا تاني، الصفحة بتقول الحقيقة
+     وتوجّه للتحميل. الحالة دي بتيجي من browser_fallback_url بتاع intent. */
+  /* الزرار ليه حالتين بس: تنزيل، وافتح التطبيق. */
+  function setDownload() {
+    if (label) label.textContent = "تنزيل";
+    if (icDl) icDl.hidden = false;
+    if (icOpen) icOpen.hidden = true;
+    if (primary) primary.setAttribute("href", YAWMI_APK_URL);
   }
-
-  /* أندرويد وبعد أول تحميل: الزرار الأساسي يفتح التطبيق */
-  if (seen && isAndroid) {
+  function setOpen() {
     if (label) label.textContent = "افتح التطبيق";
     if (icDl) icDl.hidden = true;
     if (icOpen) icOpen.hidden = false;
-    if (primary) primary.setAttribute("href", intentUrl(YAWMI_APK_URL));
-    return;
+    if (primary) primary.setAttribute("href", intentUrl(fallbackUrl));
   }
 
+  /* التطبيق مش متثبت على الجهاز: intent بيرجع للصفحة دي بدل ما ينزّل 74 ميجا.
+     هنا بنقول الحقيقة وبنرجّع الزرار لتنزيل، عشان يبقى قدامه طريق واضح. */
+  function showNotInstalled() {
+    if (location.hash !== NOT_INSTALLED) return false;
+    if (msg) {
+      msg.textContent = "التطبيق غير مثبّت على هذا الجهاز. نزّل الملف وثبّته، وبعدها يفتح الزرار التطبيق.";
+      msg.hidden = false;
+      try { msg.scrollIntoView({ block: "nearest" }); } catch (err) {}
+    }
+    setDownload();
+    return true;
+  }
+
+  function render() {
+    if (showNotInstalled()) return;
+    if (seen && isAndroid) { setOpen(); } else { setDownload(); }
+  }
+
+  render();
+  window.addEventListener("hashchange", render);
+
   if (primary) {
-    primary.setAttribute("href", YAWMI_APK_URL);
     primary.addEventListener("click", function () {
       try { window.localStorage.setItem(KEY, "1"); } catch (err) {}
     });
