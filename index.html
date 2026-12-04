@@ -612,6 +612,8 @@ const YAWMI_RATINGS = {
   var ROOT = LIVE ? ("https://firestore.googleapis.com/v1/projects/" +
               encodeURIComponent(fb.projectId) + "/databases/(default)/documents") : "";
   var KEY = LIVE ? ("?key=" + encodeURIComponent(fb.apiKey)) : "";
+  /* لما يكون في باراميتر قبل المفتاح، المفتاح لازم يتوصل بـ & مش ؟ */
+  var QK  = LIVE ? ("&key=" + encodeURIComponent(fb.apiKey)) : "";
   var COL = CFG.collection || "yawmi_ratings";
   var STATS = CFG.statsDoc || "yawmi_stats/downloads";
   var MAX = CFG.maxDocs || 500;
@@ -675,9 +677,9 @@ const YAWMI_RATINGS = {
         var next = Math.max(0, Math.round(cur)) + 1;
         var body = JSON.stringify({ fields: { count: { integerValue: String(next) } } });
         var write = (cur === null)
-          ? fetch(ROOT + "/" + STATS + "?documentId=downloads" + KEY, {
+          ? fetch(ROOT + "/" + STATS + "?documentId=downloads" + QK, {
               method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, body: body })
-          : fetch(ROOT + "/" + STATS + "?updateMask.fieldPaths=count" + KEY, {
+          : fetch(ROOT + "/" + STATS + "?updateMask.fieldPaths=count" + QK, {
               method: "PATCH", headers: { "Content-Type": "application/json" }, keepalive: true, body: body });
         return write.then(function (r2) {
           if (r2.ok) showDownloads(next);
@@ -797,7 +799,7 @@ const YAWMI_RATINGS = {
       at: { timestampValue: new Date().toISOString() }
     };
     if (comment) fields.comment = { stringValue: comment };
-    return fetch(ROOT + "/" + COL + "?documentId=" + encodeURIComponent(AID) + KEY, {
+    return fetch(ROOT + "/" + COL + "?documentId=" + encodeURIComponent(AID) + QK, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ fields: fields })
