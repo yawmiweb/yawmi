@@ -122,7 +122,7 @@ a{color:inherit}
 
 .actions{display:flex;gap:10px;margin-top:20px}
 .install{
-  flex:1.5;display:flex;align-items:center;justify-content:center;gap:9px;
+  flex:1 1 0;display:flex;white-space:nowrap;align-items:center;justify-content:center;gap:9px;
   min-height:50px;padding:0 18px;
   background:var(--btn-bg);color:var(--btn-ink);text-decoration:none;
   font-family:var(--font-head);font-weight:700;font-size:16px;
@@ -131,17 +131,23 @@ a{color:inherit}
 .install:hover{background:var(--btn-hover)}
 .install:active{transform:scale(.99)}
 .install svg,.open-app svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.open-row{flex:1;display:flex}
+.open-row{flex:1 1 0;display:flex}
 .open-row[hidden]{display:none!important}
 .open-app{
-  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
-  min-height:50px;padding:0 14px;text-decoration:none;
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;
+  min-height:50px;padding:0 12px;text-decoration:none;
   color:var(--outline);border:1px solid var(--line);border-radius:999px;
   font-family:var(--font-head);font-weight:700;font-size:15px;
   transition:background .15s ease;
 }
 .open-app:hover{background:var(--card-2)}
 .install:focus-visible,.open-app:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
+@media (max-width:359px){
+  .actions{flex-direction:column}
+  .install,.open-row{flex:0 0 auto;width:100%}
+}
+.apk-msg{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--heading);font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.apk-msg[hidden]{display:none!important}
 .install-note{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
 .store-note{
   display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;
@@ -180,7 +186,8 @@ a{color:inherit}
 .stars-clip svg{fill:var(--accent-soft)}
 .rate-count{margin-top:4px;font-size:12px;color:var(--faint)}
 .bars{display:grid;gap:11px}
-.bar{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.bar{display:grid;grid-template-columns:14px minmax(0,1fr) 24px;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.bar em{font-style:normal;font-size:12.5px;color:var(--faint);text-align:left;font-variant-numeric:tabular-nums}
 .bar i{display:block;height:9px;border-radius:99px;background:var(--track);overflow:hidden}
 .bar i b{display:block;height:100%;width:0;border-radius:99px;background:var(--accent-soft);transition:width .35s ease}
 .sec-sub{margin:0 0 16px;font-size:13px;color:var(--muted);line-height:1.8}
@@ -312,6 +319,8 @@ footer{border-block-start:1px solid var(--line);background:var(--card-2);margin-
    ========================================================================== */
 const YAWMI_PACKAGE  = "com.yawmi.app";
 const YAWMI_APK_URL  = "https://example.com/yawmi.apk";
+/* ملف الـ APK اتنشر ولا لأ: الرابط المؤقت معناه لسه. */
+const YAWMI_APK_READY = !!YAWMI_APK_URL && !/example\.com/i.test(YAWMI_APK_URL);
 
 /* ==========================================================================
    إعدادات التقييمات
@@ -373,7 +382,8 @@ const YAWMI_RATINGS = {
           </a>
         </div>
       </div>
-      <p class="install-note">تحميل مباشر لملف APK لأندرويد. إن ظهر تحذير، فاسمح بالتثبيت من المتصفح مرة واحدة.</p>
+      <p class="install-note" id="apk-note">تحميل مباشر لملف APK لأندرويد. إن ظهر تحذير، فاسمح بالتثبيت من المتصفح مرة واحدة.</p>
+      <p class="apk-msg" id="apk-msg" role="status" hidden>ملف التطبيق لم يُنشر بعد. سيبدأ التحميل من هنا بمجرد رفع الملف النهائي.</p>
       <p class="store-note">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.6"/></svg>
         <span>التطبيق غير متاح على Google Play حاليًا، والتحميل من هذه الصفحة هو المصدر الرسمي.</span>
@@ -415,11 +425,11 @@ const YAWMI_RATINGS = {
         <div class="rate-count" id="rate-count">بدون تقييمات بعد</div>
       </div>
       <div class="bars" id="rate-bars" aria-hidden="true">
-        <div class="bar"><span>5</span><i><b></b></i></div>
-        <div class="bar"><span>4</span><i><b></b></i></div>
-        <div class="bar"><span>3</span><i><b></b></i></div>
-        <div class="bar"><span>2</span><i><b></b></i></div>
-        <div class="bar"><span>1</span><i><b></b></i></div>
+        <div class="bar"><span>5</span><i><b></b></i><em>0</em></div>
+        <div class="bar"><span>4</span><i><b></b></i><em>0</em></div>
+        <div class="bar"><span>3</span><i><b></b></i><em>0</em></div>
+        <div class="bar"><span>2</span><i><b></b></i><em>0</em></div>
+        <div class="bar"><span>1</span><i><b></b></i><em>0</em></div>
       </div>
     </div>
 
@@ -543,15 +553,38 @@ const YAWMI_RATINGS = {
 
 <script>
 (function () {
-  if (!/Android/i.test(navigator.userAgent)) return;   // غير أندرويد: الرابط يفضل على الـ APK
-  var intent = "intent://#Intent;package=" + YAWMI_PACKAGE +
-               ";S.browser_fallback_url=" + encodeURIComponent(YAWMI_APK_URL) + ";end";
   var install = document.getElementById("apk-download");
   var open = document.getElementById("open-app");
-  if (install) install.setAttribute("href", intent);
-  if (open) open.setAttribute("href", intent);
-  var row = document.getElementById("open-row");
-  if (row) row.hidden = false;
+  var msg = document.getElementById("apk-msg");
+  var note = document.getElementById("apk-note");
+
+  /* مفيش ملف APK منشور: الزرار ميفتحش حاجة، ويقول الحقيقة بوضوح */
+  if (!YAWMI_APK_READY) {
+    if (note) note.hidden = true;
+    if (msg) msg.hidden = false;
+    if (install) install.setAttribute("aria-disabled", "true");
+  }
+
+  if (/Android/i.test(navigator.userAgent)) {
+    var fallback = YAWMI_APK_READY ? YAWMI_APK_URL : "https://yawmiweb.github.io/yawmi/";
+    var intent = "intent://#Intent;package=" + YAWMI_PACKAGE +
+                 ";S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
+    if (open) open.setAttribute("href", intent);
+    if (YAWMI_APK_READY && install) install.setAttribute("href", intent);
+    var row = document.getElementById("open-row");
+    if (row) row.hidden = false;
+  }
+
+  if (install) {
+    install.addEventListener("click", function (e) {
+      if (YAWMI_APK_READY) return;
+      e.preventDefault();
+      if (msg) {
+        msg.hidden = false;
+        try { msg.scrollIntoView({ block: "nearest" }); } catch (err) {}
+      }
+    });
+  }
 })();
 </script>
 
@@ -620,6 +653,7 @@ const YAWMI_RATINGS = {
      وكل كتابة بعدها count = القيمة الحالية + 1. فبنقرأ الأول وبعدين نكتب. */
   function bumpDownloads() {
     if (!LIVE) return;
+    if (typeof YAWMI_APK_READY !== "undefined" && !YAWMI_APK_READY) return;
     fetch(ROOT + "/" + STATS + KEY, { headers: { "Accept": "application/json" } })
       .then(function (r) {
         if (r.status === 404) return 0;
@@ -789,9 +823,11 @@ const YAWMI_RATINGS = {
       el.sub.textContent = "تقييمات حقيقية من مستخدمي يومي، محدَّثة تلقائيًا.";
     }
     var bars = el.bars ? el.bars.querySelectorAll("i b") : [];
+    var cnts = el.bars ? el.bars.querySelectorAll(".bar em") : [];
     [5, 4, 3, 2, 1].forEach(function (s, i) {
       var b = bars[i];
       if (b) b.style.width = (n ? (dist[s - 1] / n) * 100 : 0).toFixed(1) + "%";
+      if (cnts[i]) cnts[i].textContent = String(n ? dist[s - 1] : 0);
     });
 
     var notes = list.filter(function (r) { return r.comment && r.comment.trim(); })
