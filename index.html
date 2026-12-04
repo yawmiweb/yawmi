@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>يومي — رفيقك الإسلامي</title>
+<meta name="description" content="يومي: تطبيق إسلامي مجاني يجمع المصحف والأذكار ومواقيت الصلاة والتحفيظ. تحميل مباشر لملف APK، بدون إعلانات وبدون تسجيل.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbf8f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1312" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="assets/favicon.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="يومي — رفيقك الإسلامي">
+<meta property="og:description" content="قرآن وأذكار ومواقيت صلاة وتحفيظ في تطبيق واحد.">
+<meta property="og:image" content="assets/icon-512.png">
+<style>
+/* ---------- light theme (base) ---------- */
+:root{
+  --bg:#fbf8f1;
+  --card:#ffffff;
+  --card-2:#f3eee2;
+  --line:#e6dfce;
+  --ink:#14302c;
+  --muted:#5f716c;
+  --faint:#8d9b96;
+  --heading:#004643;
+  --accent:#8a6a2f;          /* gold, readable on light */
+  --accent-soft:#a8874c;
+  --btn-bg:#004643;
+  --btn-ink:#ffffff;
+  --btn-hover:#0a5b53;
+  --outline:#0a5b53;
+  --badge-bg:#e8f1ee;
+  --badge-ink:#0c4a43;
+  --badge-line:#cfe0da;
+  --track:#e7e0cf;
+  --star-off:#cfc7b3;
+  --icon-tile:#ffffff;
+  --shadow:0 10px 24px -14px rgba(0,60,52,.45);
+  --frame-a:#12433c;--frame-b:#00211e;
+  --honest-a:#0b5c54;--honest-b:#003b37;
+  --font:"Noto Sans Arabic","Noto Sans Arabic UI",system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;
+  --font-head:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;
+  --pad:clamp(16px,4.5vw,24px);
+}
+/* ---------- dark theme (follows the device) ---------- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0f1312;
+    --card:#181d1b;
+    --card-2:#1f2523;
+    --line:#2a312f;
+    --ink:#e7edea;
+    --muted:#a2b0ab;
+    --faint:#7f8d88;
+    --heading:#f1f5f3;
+    --accent:#d4ba8a;
+    --accent-soft:#d4ba8a;
+    --btn-bg:#d4ba8a;
+    --btn-ink:#00302c;
+    --btn-hover:#e2cda3;
+    --outline:#d4ba8a;
+    --badge-bg:#1c2a27;
+    --badge-ink:#cfe4de;
+    --badge-line:#2c403b;
+    --track:#22302c;
+    --star-off:#3a4643;
+    --icon-tile:#fbf8f1;
+    --shadow:0 10px 24px -14px rgba(0,0,0,.8);
+    --frame-a:#26332f;--frame-b:#0b0f0e;
+    --honest-a:#12413b;--honest-b:#0b2a27;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:var(--font);font-size:15px;line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.page{max-width:880px;margin-inline:auto;padding-inline:var(--pad)}
+.sec{padding-block:24px;border-block-start:1px solid var(--line)}
+.sec h2{
+  font-family:var(--font-head);font-weight:700;color:var(--heading);
+  font-size:18px;line-height:1.5;margin:0 0 14px;
+  display:flex;align-items:center;gap:9px;
+}
+.sec h2::before{content:"";width:8px;height:8px;background:var(--accent-soft);transform:rotate(45deg);border-radius:1.5px;flex:0 0 auto}
+
+/* ---------- top: posters + app row ---------- */
+.top{padding-block:18px 6px}
+.posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.poster{margin:0;border-radius:18px;overflow:hidden;background:var(--card-2);aspect-ratio:9/16;box-shadow:var(--shadow)}
+.poster img{width:100%;height:100%;object-fit:cover}
+
+.appcol{padding-block:20px 0}
+.head-row{display:flex;gap:15px;align-items:flex-start}
+.app-icon{
+  width:clamp(76px,21vw,92px);height:auto;flex:0 0 auto;
+  padding:7px;border-radius:20px;background:var(--icon-tile);
+  box-shadow:var(--shadow),0 0 0 1px rgba(168,135,76,.2);
+}
+.head-txt{min-width:0;padding-top:2px}
+.app-name{
+  font-family:var(--font-head);font-weight:800;color:var(--heading);
+  font-size:clamp(24px,6.4vw,28px);line-height:1.3;margin:0;
+}
+.app-sub{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+.app-dev{margin:6px 0 0;font-size:14px;font-weight:700;color:var(--accent)}
+.meta-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px}
+.free-badge{
+  display:inline-flex;align-items:center;
+  font-size:12px;font-weight:700;color:var(--badge-ink);
+  background:var(--badge-bg);border:1px solid var(--badge-line);border-radius:6px;
+  padding:3px 11px;
+}
+.dot{color:var(--faint);font-size:11px}
+.note-inline{color:var(--muted);font-size:13.5px}
+
+.actions{display:flex;gap:10px;margin-top:20px}
+.install{
+  flex:1.5;display:flex;align-items:center;justify-content:center;gap:9px;
+  min-height:50px;padding:0 18px;
+  background:var(--btn-bg);color:var(--btn-ink);text-decoration:none;
+  font-family:var(--font-head);font-weight:700;font-size:16px;
+  border-radius:999px;transition:background .15s ease,transform .12s ease;
+}
+.install:hover{background:var(--btn-hover)}
+.install:active{transform:scale(.99)}
+.install svg,.open-app svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.open-row{flex:1;display:flex}
+.open-row[hidden]{display:none!important}
+.open-app{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;padding:0 14px;text-decoration:none;
+  color:var(--outline);border:1px solid var(--line);border-radius:999px;
+  font-family:var(--font-head);font-weight:700;font-size:15px;
+  transition:background .15s ease;
+}
+.open-app:hover{background:var(--card-2)}
+.install:focus-visible,.open-app:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
+.install-note{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.store-note{
+  display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;
+  font-size:12.5px;line-height:1.7;color:var(--muted);
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;
+}
+.store-note svg{flex:0 0 auto;width:15px;height:15px;margin-top:4px;stroke:var(--accent-soft);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- screenshots ---------- */
+.shots-block{padding-block:22px 22px;border-block-start:1px solid var(--line);margin-top:22px}
+.shots{
+  display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding-inline:var(--pad);margin-inline:calc(-1 * var(--pad));scroll-padding-inline:var(--pad);
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-block:2px 6px;
+}
+.shots::-webkit-scrollbar{display:none}
+.shot{flex:0 0 auto;scroll-snap-align:start;margin:0}
+.frame{
+  height:clamp(340px,88vw,420px);
+  padding:6px;border-radius:24px;background:linear-gradient(160deg,var(--frame-a),var(--frame-b));
+  box-shadow:var(--shadow);
+}
+.frame img{height:100%;width:auto;border-radius:19px;background:#fafafa}
+
+/* ---------- rating block ---------- */
+.rating{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.rate-num{text-align:center;min-width:104px}
+.rate-big{font-family:var(--font-head);font-weight:500;font-size:54px;line-height:1.1;color:var(--faint)}
+.rate-big.has{color:var(--heading)}
+.stars{position:relative;display:inline-block;margin-top:6px}
+.stars-row{display:flex;gap:3px;direction:ltr}
+.stars-row svg{width:17px;height:17px;flex:0 0 auto}
+.stars .off svg{fill:var(--star-off)}
+.stars-clip{position:absolute;inset-block:0;inset-inline-start:0;width:0;overflow:hidden}
+.stars-clip .stars-row{width:max-content}
+.stars-clip svg{fill:var(--accent-soft)}
+.rate-count{margin-top:4px;font-size:12px;color:var(--faint)}
+.bars{display:grid;gap:11px}
+.bar{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.bar i{display:block;height:9px;border-radius:99px;background:var(--track);overflow:hidden}
+.bar i b{display:block;height:100%;width:0;border-radius:99px;background:var(--accent-soft);transition:width .35s ease}
+.sec-sub{margin:0 0 16px;font-size:13px;color:var(--muted);line-height:1.8}
+
+/* rate cta + form */
+.rate-cta{margin-top:22px;border-block-start:1px solid var(--line);padding-block-start:18px}
+.rate-ask{margin:0 0 10px;font-family:var(--font-head);font-weight:700;color:var(--heading);font-size:15px}
+.pick{display:flex;gap:4px;direction:rtl;width:max-content}
+.pick[hidden]{display:none!important}
+.pick-btn{appearance:none;background:none;border:0;padding:4px;cursor:pointer;line-height:0;border-radius:8px}
+.pick-btn svg{width:32px;height:32px;fill:none;stroke:var(--accent-soft);stroke-width:1.6;transition:fill .12s ease,stroke .12s ease}
+.pick-btn.on svg{fill:var(--accent-soft);stroke:var(--accent-soft)}
+.pick-btn:focus-visible{outline:2px solid var(--accent-soft);outline-offset:1px}
+.rate-form{margin-top:14px;max-width:420px}
+.rate-form[hidden]{display:none!important}
+.rate-form label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.rate-form textarea{width:100%;resize:vertical;min-height:64px;padding:11px 12px;font-family:var(--font);font-size:14px;line-height:1.7;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px}
+.rate-form textarea:focus{outline:2px solid var(--accent-soft);outline-offset:1px;border-color:transparent}
+.rate-actions{display:flex;gap:10px;margin-top:10px;align-items:center}
+.rate-send{appearance:none;border:0;cursor:pointer;min-height:42px;padding:0 20px;border-radius:999px;background:var(--btn-bg);color:var(--btn-ink);font-family:var(--font-head);font-weight:700;font-size:14px}
+.rate-send[disabled]{opacity:.5;cursor:default}
+.rate-cancel{appearance:none;background:none;border:1px solid var(--line);cursor:pointer;min-height:42px;padding:0 16px;border-radius:999px;color:var(--muted);font-family:var(--font);font-size:13.5px}
+.rate-msg{margin:10px 0 0;font-size:13px;color:var(--muted);min-height:1em}
+.rate-msg.err{color:#b4423a}
+@media (prefers-color-scheme:dark){.rate-msg.err{color:#e88a80}}
+.mine{margin-top:14px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mine[hidden]{display:none!important}
+.stars-inline{display:flex;gap:3px;direction:ltr;width:max-content;margin-top:8px}
+.stars-inline svg{width:15px;height:15px;flex:0 0 auto;fill:var(--star-off)}
+.stars-inline svg.f{fill:var(--accent-soft)}
+
+/* ---------- review card (empty state) ---------- */
+.review{
+  background:var(--card);border:1px solid var(--line);border-radius:20px;
+  padding:20px;min-height:236px;max-width:420px;
+  display:flex;flex-direction:column;
+}
+.rv-head{display:flex;align-items:center;gap:12px}
+.rv-avatar{width:42px;height:42px;border-radius:50%;background:var(--card-2);border:1px solid var(--line);flex:0 0 auto}
+.rv-name{font-weight:700;color:var(--heading);font-size:15px}
+.rv-stars{margin-top:14px}
+.rv-stars .stars{justify-content:flex-start;margin:0}
+.rv-body{margin:14px 0 0;font-size:14px;color:var(--muted);line-height:1.85}
+.rv-foot{margin-top:auto;padding-top:16px;font-size:12px;color:var(--faint)}
+.review[hidden]{display:none!important}
+.rev-list{display:grid;gap:12px}
+.rev-list[hidden]{display:none!important}
+.rv-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;max-width:520px}
+.rv-card .rv-name{font-size:14.5px}
+.rv-card .stars-inline{margin-top:10px}
+.rv-text{margin:10px 0 0;font-size:14px;color:var(--ink);line-height:1.85;overflow-wrap:anywhere}
+.rv-when{margin:10px 0 0;font-size:12px;color:var(--faint)}
+@media (min-width:720px){
+  .bars{max-width:420px}
+  .review{max-width:560px}
+  .rev-list{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+  .rv-card{max-width:none}
+}
+
+/* ---------- what's new ---------- */
+.new-ver{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.new ul{margin:0;padding-inline-start:18px;font-size:14.5px;color:var(--ink)}
+.new li{margin-block:4px}
+
+/* ---------- about ---------- */
+.intro{margin:0 0 6px;font-size:15px;line-height:1.85}
+.intro + .intro{margin-top:10px}
+.desc-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:11px}
+.desc-list li{position:relative;padding-inline-start:16px;font-size:14.5px;line-height:1.8}
+.desc-list li::before{content:"";position:absolute;inset-inline-start:2px;top:12px;width:6px;height:6px;background:var(--accent-soft);transform:rotate(45deg);border-radius:1px}
+.desc-list b{font-weight:700;color:var(--heading)}
+
+/* ---------- info table ---------- */
+.info{width:100%;border-collapse:collapse;font-size:14px}
+.info tr{border-block-end:1px solid var(--line)}
+.info tr:last-child{border-block-end:0}
+.info th{text-align:start;font-weight:500;color:var(--muted);padding:11px 0;width:58%;vertical-align:top}
+.info td{text-align:start;padding:11px 0;font-weight:600;color:var(--ink)}
+.info .tbd{color:var(--faint);font-weight:500}
+.table-note{margin:10px 0 0;font-size:12px;color:var(--faint);line-height:1.6}
+
+/* ---------- honest ---------- */
+.honest{background:linear-gradient(160deg,var(--honest-a),var(--honest-b));border-radius:18px;padding:20px;color:#fff}
+.honest h2{color:#fff;margin:0 0 14px;font-size:17px}
+.honest h2::before{background:#e2cda3}
+.promises{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.promise{display:flex;align-items:center;justify-content:flex-start;gap:9px;min-height:46px;padding:0 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14.5px;font-weight:600;white-space:nowrap}
+.promise svg{flex:0 0 auto;width:18px;height:18px;stroke:#e2cda3;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- support ---------- */
+.support{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.support summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 16px;font-weight:700;color:var(--heading);font-family:var(--font-head);font-size:15px;
+}
+.support summary::-webkit-details-marker{display:none}
+.support summary svg{width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+.support[open] summary svg{transform:rotate(180deg)}
+.support p{margin:0;padding:0 16px 16px;font-size:14px;color:var(--muted)}
+
+/* ---------- footer ---------- */
+footer{border-block-start:1px solid var(--line);background:var(--card-2);margin-top:6px}
+.foot-inner{padding-block:22px 28px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.foot-brand{font-family:var(--font-head);font-weight:700;color:var(--heading);font-size:14px}
+.foot-copy{margin:0;font-size:11.5px;color:var(--faint)}
+
+/* ---------- larger screens ---------- */
+@media (min-width:700px){
+  .shots{overflow:visible;scroll-snap-type:none;padding-inline:0;margin-inline:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-block:2px}
+  .frame{height:auto;aspect-ratio:390/844}
+  .frame img{width:100%;height:100%}
+  .sec{padding-block:28px}
+  .new{max-width:620px}
+}
+@media (min-width:860px){
+  .top{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:start;padding-block:28px 10px}
+  .appcol{order:-1;padding-block:10px 0}
+  .posters{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<script>
+/* ==========================================================================
+   القيم الوحيدة اللي محتاجة تعديل قبل النشر
+   اسم حزمة التطبيق (من البيلدر).
+   TODO: رابط ملف الـ APK النهائي.
+   ========================================================================== */
+const YAWMI_PACKAGE  = "com.yawmi.app";
+const YAWMI_APK_URL  = "https://example.com/yawmi.apk";
+
+/* ==========================================================================
+   إعدادات التقييمات
+   املأ apiKey و projectId من مشروع Firebase باسم "Yawmi".
+   لو أي قيمة منهم فاضية، قسم التقييمات يفضل على الحالة الفاضية الصادقة
+   بدون أي رسالة خطأ وبدون أي طلب خارجي.
+   ========================================================================== */
+const YAWMI_RATINGS = {
+  firebase: {
+    apiKey:     "AIzaSyDGj_NLT56ZjMPXi--eTo0wHoX-qBWUsGo",
+    projectId:  "yawmi-53a73",
+    appId:      "1:458243096908:web:08c0f2eef70db5b64e4fe9",
+    authDomain: "yawmi-53a73.firebaseapp.com"
+  },
+  collection: "ratings",
+  statsDoc:   "stats/downloads",
+  maxDocs: 500,
+  noteMax: 300
+};
+</script>
+
+<main class="page">
+
+  <div class="top">
+    <div class="posters">
+      <figure class="poster"><picture><source type="image/webp" srcset="assets/poster-1.webp"><img src="assets/poster-1.png" width="1080" height="1920" alt="ملصق تطبيق يومي: الصفحة الرئيسية"></picture></figure>
+      <figure class="poster"><picture><source type="image/webp" srcset="assets/poster-2.webp"><img src="assets/poster-2.png" width="1080" height="1920" alt="ملصق تطبيق يومي: المصحف"></picture></figure>
+    </div>
+
+    <div class="appcol">
+      <div class="head-row">
+        <img class="app-icon" src="assets/yawmi-icon-256.webp" width="256" height="221" alt="أيقونة تطبيق يومي">
+        <div class="head-txt">
+          <h1 class="app-name">يومي</h1>
+          <p class="app-sub">رفيقك الإسلامي</p>
+          <p class="app-dev">يوسف حمادة</p>
+          <div class="meta-line">
+            <span class="free-badge">مجاني</span>
+            <span class="dot" aria-hidden="true">•</span>
+            <span class="note-inline">بدون إعلانات</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <!-- الرابط الأساسي بيروح للـ APK مباشرة، والـ script في آخر الصفحة
+             بيحوّله لـ intent:// على أندرويد: لو التطبيق متثبت يفتحه، ولو مش
+             متثبت ينزّل الـ APK من browser_fallback_url.
+             نوع الملف (application/vnd.android.package-archive) بيحدده
+             السيرفر في هيدر Content-Type، مش الصفحة. -->
+        <a class="install" id="apk-download" href="https://example.com/yawmi.apk" type="application/vnd.android.package-archive">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="m7.8 10.2 4.2 4.2 4.2-4.2"/><path d="M5 19h14"/></svg>
+          تثبيت
+        </a>
+        <div class="open-row" id="open-row" hidden>
+          <a class="open-app" id="open-app" href="https://example.com/yawmi.apk">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>
+            افتح التطبيق
+          </a>
+        </div>
+      </div>
+      <p class="install-note">تحميل مباشر لملف APK لأندرويد. إن ظهر تحذير، فاسمح بالتثبيت من المتصفح مرة واحدة.</p>
+      <p class="store-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.6"/></svg>
+        <span>التطبيق غير متاح على Google Play حاليًا، والتحميل من هذه الصفحة هو المصدر الرسمي.</span>
+      </p>
+    </div>
+  </div>
+
+  <div class="shots-block">
+    <div class="shots" role="region" aria-label="لقطات من التطبيق">
+      <figure class="shot"><div class="frame"><picture><source type="image/webp" srcset="assets/screen-home.webp"><img src="assets/screen-home.png" width="780" height="1688" alt="الصفحة الرئيسية: الصلاة القادمة ومواقيت اليوم"></picture></div></figure>
+      <figure class="shot"><div class="frame"><picture><source type="image/webp" srcset="assets/screen-reader.webp"><img src="assets/screen-reader.png" width="780" height="1688" alt="صفحة المصحف مع أدوات الآية"></picture></div></figure>
+      <figure class="shot"><div class="frame"><picture><source type="image/webp" srcset="assets/screen-memorize.webp"><img src="assets/screen-memorize.png" width="780" height="1688" alt="صفحة التحفيظ: الحفظ الجديد والتسميع والمراجعة"></picture></div></figure>
+      <figure class="shot"><div class="frame"><picture><source type="image/webp" srcset="assets/screen-times.webp"><img src="assets/screen-times.png" width="780" height="1688" alt="صفحة مواقيت الصلاة وإعدادات الأذان"></picture></div></figure>
+    </div>
+  </div>
+
+  <section class="sec" aria-labelledby="rate-title">
+    <h2 id="rate-title">التقييمات والمراجعات</h2>
+    <p class="sec-sub" id="rate-sub">لا توجد تقييمات بعد. ستظهر هنا تقييمات المستخدمين الحقيقية عند توفرها.</p>
+    <div class="rating">
+      <div class="rate-num">
+        <div class="rate-big" id="rate-big">—</div>
+        <div class="stars" id="rate-stars">
+          <div class="stars-row off" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg>
+          </div>
+          <div class="stars-clip" id="stars-clip" aria-hidden="true"><div class="stars-row">
+            <svg viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg>
+            <svg viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg>
+          </div></div>
+        </div>
+        <div class="rate-count" id="rate-count">بدون تقييمات بعد</div>
+      </div>
+      <div class="bars" id="rate-bars" aria-hidden="true">
+        <div class="bar"><span>5</span><i><b></b></i></div>
+        <div class="bar"><span>4</span><i><b></b></i></div>
+        <div class="bar"><span>3</span><i><b></b></i></div>
+        <div class="bar"><span>2</span><i><b></b></i></div>
+        <div class="bar"><span>1</span><i><b></b></i></div>
+      </div>
+    </div>
+
+    <!-- تظهر لوحة التقييم فقط لما إعدادات Firebase تكون متملية. -->
+    <div class="rate-cta" id="rate-cta" hidden>
+      <p class="rate-ask">قيّم يومي</p>
+      <div class="pick" id="pick" role="radiogroup" aria-label="اختر عدد النجوم">
+        <button type="button" class="pick-btn" data-v="1" role="radio" aria-checked="false" aria-label="نجمة واحدة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg></button>
+        <button type="button" class="pick-btn" data-v="2" role="radio" aria-checked="false" aria-label="نجمتان"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg></button>
+        <button type="button" class="pick-btn" data-v="3" role="radio" aria-checked="false" aria-label="ثلاث نجوم"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg></button>
+        <button type="button" class="pick-btn" data-v="4" role="radio" aria-checked="false" aria-label="أربع نجوم"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg></button>
+        <button type="button" class="pick-btn" data-v="5" role="radio" aria-checked="false" aria-label="خمس نجوم"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg></button>
+      </div>
+      <div class="mine" id="rate-mine" hidden>تقييمك: <span class="stars-inline" id="mine-stars"></span></div>
+      <form class="rate-form" id="rate-form" hidden>
+        <label for="rate-note">تعليق قصير (اختياري)</label>
+        <textarea id="rate-note" maxlength="300" rows="2" placeholder="اكتب سطرًا أو سطرين"></textarea>
+        <div class="rate-actions">
+          <button type="submit" class="rate-send" id="rate-send">إرسال التقييم</button>
+          <button type="button" class="rate-cancel" id="rate-cancel">إلغاء</button>
+        </div>
+        <p class="rate-msg" id="rate-msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="rev-title">
+    <h2 id="rev-title">المراجعات</h2>
+    <div class="rev-list" id="rev-list" hidden></div>
+    <div class="review" id="review-empty">
+      <div class="rv-head">
+        <span class="rv-avatar" aria-hidden="true"></span>
+        <span class="rv-name">لا توجد مراجعات بعد</span>
+      </div>
+      <div class="rv-stars" aria-hidden="true"><div class="stars-inline">
+        <svg viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z"/></svg>
+      </div></div>
+      <p class="rv-body">ستظهر هنا مراجعة حقيقية من مستخدم عند توفرها.</p>
+      <div class="rv-foot">لا نعرض مراجعات غير حقيقية.</div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="new-title">
+    <h2 id="new-title">ما الجديد</h2>
+    <div class="new">
+      <p class="new-ver">الإصدار 1.0</p>
+      <ul>
+        <li>المصحف بأدوات الآية وقارئ صوتي.</li>
+        <li>التحفيظ: خطة يومية وتسميع ومراجعة.</li>
+        <li>أذكار وأدعية، مواقيت صلاة، وقبلة.</li>
+        <li>تفسير وحديث وسبحة ونقاط تقدم.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="about-title">
+    <h2 id="about-title">لمحة عن هذا التطبيق</h2>
+    <p class="intro">يومي تطبيق إسلامي مجاني يجمع المصحف والأذكار ومواقيت الصلاة والتحفيظ في مكان واحد، بواجهة عربية بسيطة وتصميم هادئ يساعدك على الاستمرار.</p>
+    <p class="intro">بدون إعلانات، وبدون تسجيل، ولا نجمع أي بيانات عنك.</p>
+    <ul class="desc-list">
+      <li><b>المصحف:</b> صفحات المصحف كاملة، واضغط على أي آية لأدواتها: تفسير، نسخ، مشاركة، صورة، علامة، وتشغيل بصوت القارئ.</li>
+      <li><b>التحفيظ:</b> خطة يومية، تسميع لما حفظته، ومراجعة، مع متابعة تقدمك في الحفظ.</li>
+      <li><b>الأذكار والأدعية:</b> أذكار وأدعية بعدّاد يحفظ لك ما أكملته.</li>
+      <li><b>مواقيت الصلاة:</b> حسب مدينتك، مع اختيار المؤذن وتنبيه قبل الأذان.</li>
+      <li><b>القبلة:</b> اتجاه القبلة من مكانك.</li>
+      <li><b>التفسير:</b> تفسير الميسر يعمل بدون إنترنت، وباقي التفاسير تحتاج اتصالًا.</li>
+      <li><b>الحديث:</b> أربعة كتب حديث للقراءة.</li>
+      <li><b>القرآن الصوتي:</b> استماع للتلاوة بصوت القارئ، ويحتاج اتصالًا بالإنترنت.</li>
+      <li><b>السبحة:</b> سبحة للعدّ بلمسة.</li>
+      <li><b>التقدم والنقاط:</b> نقاط وتقدّم يتابع استمرارك يومًا بيوم.</li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="info-title">
+    <h2 id="info-title">بيانات التطبيق</h2>
+    <table class="info">
+      <tbody>
+        <tr><th scope="row">الإصدار</th><td>1.0</td></tr>
+        <tr><th scope="row">الحجم</th><td class="tbd">—</td></tr>
+        <tr><th scope="row">تاريخ التحديث</th><td class="tbd">—</td></tr>
+        <tr><th scope="row">إصدار أندرويد المطلوب</th><td class="tbd">—</td></tr>
+        <tr><th scope="row">عمليات التزيل</th><td id="dl-count">0</td></tr>
+        <tr><th scope="row">عمليات الشراء داخل التطبيق</th><td>لا</td></tr>
+        <tr><th scope="row">الإعلانات</th><td>لا</td></tr>
+      </tbody>
+    </table>
+    <p class="table-note">الحجم وتاريخ التحديث وإصدار أندرويد تُضاف مع ملف التطبيق النهائي.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="honest-title">
+    <div class="honest">
+      <h2 id="honest-title">بكل وضوح</h2>
+      <ul class="promises">
+        <li class="promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>مجاني بالكامل</li>
+        <li class="promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>بدون إعلانات</li>
+        <li class="promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>بدون تسجيل</li>
+        <li class="promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7"/></svg>ولا نجمع بياناتك</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="support-title">
+    <h2 id="support-title">دعم التطبيق</h2>
+    <details class="support">
+      <summary>التواصل والدعم<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <p>وسيلة التواصل ستُضاف هنا قريبًا.</p>
+    </details>
+  </section>
+</main>
+
+<footer>
+  <div class="page foot-inner">
+    <span class="foot-brand">يومي — رفيقك الإسلامي</span>
+    <p class="foot-copy">يومي © 2026</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  if (!/Android/i.test(navigator.userAgent)) return;   // غير أندرويد: الرابط يفضل على الـ APK
+  var intent = "intent://#Intent;package=" + YAWMI_PACKAGE +
+               ";S.browser_fallback_url=" + encodeURIComponent(YAWMI_APK_URL) + ";end";
+  var install = document.getElementById("apk-download");
+  var open = document.getElementById("open-app");
+  if (install) install.setAttribute("href", intent);
+  if (open) open.setAttribute("href", intent);
+  var row = document.getElementById("open-row");
+  if (row) row.hidden = false;
+})();
+</script>
+
+<script>
+/* ==========================================================================
+   عدّاد التنزيلات والتقييمات
+   كل الاتصال بـ Firebase من هنا فقط، وبيتنفّذ لو YAWMI_RATINGS فوق متملي.
+   لو الإعدادات فاضية: لا طلبات خارجية، والحالة الفاضية الصادقة تفضل زي ما هي.
+   ========================================================================== */
+(function () {
+  var CFG = (typeof YAWMI_RATINGS !== "undefined") ? YAWMI_RATINGS : null;
+  if (!CFG) return;
+  var fb = CFG.firebase || {};
+  var LIVE = !!(fb.apiKey && fb.projectId);
+  var ROOT = LIVE ? ("https://firestore.googleapis.com/v1/projects/" +
+              encodeURIComponent(fb.projectId) + "/databases/(default)/documents") : "";
+  var KEY = LIVE ? ("?key=" + encodeURIComponent(fb.apiKey)) : "";
+  var COL = CFG.collection || "yawmi_ratings";
+  var STATS = CFG.statsDoc || "yawmi_stats/downloads";
+  var MAX = CFG.maxDocs || 500;
+  var NOTE_MAX = CFG.noteMax || 300;
+  var STAR_PATH = "m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z";
+
+  function numField(f) {
+    if (!f) return null;
+    if (f.integerValue != null) return Number(f.integerValue);
+    if (f.doubleValue != null) return Number(f.doubleValue);
+    return null;
+  }
+  function starRow(n) {
+    var h = "";
+    for (var i = 1; i <= 5; i++) {
+      h += '<svg viewBox="0 0 24 24" class="' + (i <= n ? "f" : "") +
+           '" aria-hidden="true"><path d="' + STAR_PATH + '"/></svg>';
+    }
+    return h;
+  }
+
+  /* ==================== عدّاد التنزيلات ==================== */
+  var dlEl = document.getElementById("dl-count");
+  var dlShown = 0;
+
+  function showDownloads(v) {
+    dlShown = v;
+    if (dlEl) { dlEl.textContent = v.toLocaleString("en-US"); dlEl.classList.remove("tbd"); }
+  }
+  function readDownloads() {
+    if (!LIVE || !dlEl) return;
+    fetch(ROOT + "/" + STATS + KEY, { headers: { "Accept": "application/json" } })
+      .then(function (r) {
+        if (r.status === 404) return null;          // العدّاد لم يُكتب بعد: صفر صادق
+        if (!r.ok) throw new Error("read " + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        if (!j) return;
+        var v = numField(j.fields && j.fields.count);
+        if (v == null || !isFinite(v) || v < 0) return;
+        showDownloads(Math.round(v));
+      })
+      .catch(function () {
+        if (dlEl) { dlEl.textContent = "—"; dlEl.classList.add("tbd"); }  // مش عارفين الرقم، مش هنخترع صفر
+      });
+  }
+  /* القواعد بتطلب: أول كتابة تنشئ المستند بـ count = 1،
+     وكل كتابة بعدها count = القيمة الحالية + 1. فبنقرأ الأول وبعدين نكتب. */
+  function bumpDownloads() {
+    if (!LIVE) return;
+    fetch(ROOT + "/" + STATS + KEY, { headers: { "Accept": "application/json" } })
+      .then(function (r) {
+        if (r.status === 404) return 0;
+        if (!r.ok) throw new Error("stats " + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        var cur = (typeof j === "number") ? 0 : (numField(j && j.fields && j.fields.count) || 0);
+        var next = Math.max(0, Math.round(cur)) + 1;
+        return fetch(ROOT + "/" + STATS + KEY, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          keepalive: true,
+          body: JSON.stringify({ fields: { count: { integerValue: String(next) } } })
+        }).then(function (r2) {
+          if (r2.ok) showDownloads(next);
+        });
+      })
+      .catch(function () {});                       // الفشل صامت: التزيل مبيتقفش
+  }
+  var installBtn = document.getElementById("apk-download");
+  if (installBtn) installBtn.addEventListener("click", bumpDownloads);
+  readDownloads();
+
+  /* ==================== التقييمات ==================== */
+  var el = {
+    big: document.getElementById("rate-big"),
+    clip: document.getElementById("stars-clip"),
+    count: document.getElementById("rate-count"),
+    sub: document.getElementById("rate-sub"),
+    bars: document.getElementById("rate-bars"),
+    cta: document.getElementById("rate-cta"),
+    pick: document.getElementById("pick"),
+    form: document.getElementById("rate-form"),
+    note: document.getElementById("rate-note"),
+    send: document.getElementById("rate-send"),
+    cancel: document.getElementById("rate-cancel"),
+    msg: document.getElementById("rate-msg"),
+    mine: document.getElementById("rate-mine"),
+    mineStars: document.getElementById("mine-stars"),
+    revList: document.getElementById("rev-list"),
+    revEmpty: document.getElementById("review-empty")
+  };
+  if (!el.big) return;
+  if (!LIVE) return;                               // الحالة الفاضية الصادقة
+
+  var STORE_KEY = "yawmi_rating_v1";
+  var ID_KEY = "yawmi_anon_id";
+  var CACHE_KEY = "yawmi_ratings_cache_v1";
+  var CACHE_MS = 5 * 60 * 1000;
+  var chosen = 0;
+  var sending = false;
+
+  /* معرّف مجهول قصير لكل متصفح: يمنع نفس الزائر من التقييم مرتين
+     (المستند نفسه مكتوب بمعرّفه، فالكتابة التانية بتبقى تعديل ومرفوضة من القواعد) */
+  function anonId() {
+    var v = "";
+    try { v = localStorage.getItem(ID_KEY) || ""; } catch (e) {}
+    if (!/^[a-z0-9]{8,24}$/.test(v)) {
+      v = ("a" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10))
+            .replace(/[^a-z0-9]/g, "").slice(0, 22);
+      try { localStorage.setItem(ID_KEY, v); } catch (e) {}
+    }
+    return v;
+  }
+  var AID = anonId();
+
+  function getMine() {
+    try {
+      var o = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      return (o && o.stars >= 1 && o.stars <= 5) ? o : null;
+    } catch (e) { return null; }
+  }
+  function setMine(v) {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ stars: v, at: new Date().toISOString() })); } catch (e) {}
+  }
+  function getCache() {
+    try {
+      var o = JSON.parse(sessionStorage.getItem(CACHE_KEY) || "null");
+      if (!o || !o.t || (Date.now() - o.t) > CACHE_MS || !Array.isArray(o.list)) return null;
+      return o.list;
+    } catch (e) { return null; }
+  }
+  function setCache(list) {
+    try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), list: list })); } catch (e) {}
+  }
+  function dropCache() {
+    try { sessionStorage.removeItem(CACHE_KEY); } catch (e) {}
+  }
+
+  function readDoc(d) {
+    var f = (d && d.fields) || {};
+    var stars = numField(f.stars);
+    if (!(stars >= 1 && stars <= 5)) return null;
+    var comment = (f.comment && f.comment.stringValue) ? String(f.comment.stringValue) : "";
+    var at = (f.at && f.at.timestampValue) ? String(f.at.timestampValue) : "";
+    var id = (d && d.name) ? String(d.name).split("/").pop() : "";
+    return { id: id, stars: Math.round(stars), comment: comment.slice(0, NOTE_MAX), at: at };
+  }
+  function parseList(docs) {
+    var out = [];
+    (docs || []).forEach(function (d) { var r = readDoc(d); if (r) out.push(r); });
+    return out;
+  }
+
+  function fetchAll() {
+    var docs = [], token = "", guard = 0;
+    function step() {
+      if (guard++ > 10 || docs.length >= MAX) return Promise.resolve(docs);
+      var url = ROOT + "/" + COL + "?pageSize=300&key=" + encodeURIComponent(fb.apiKey) +
+                (token ? "&pageToken=" + encodeURIComponent(token) : "");
+      return fetch(url, { headers: { "Accept": "application/json" } })
+        .then(function (r) {
+          if (r.status === 404) return { documents: [] };
+          if (!r.ok) throw new Error("list " + r.status);
+          return r.json();
+        })
+        .then(function (j) {
+          if (j && j.documents) docs = docs.concat(j.documents);
+          token = (j && j.nextPageToken) ? j.nextPageToken : "";
+          return token ? step() : docs;
+        });
+    }
+    return step();
+  }
+
+  function createRating(stars, comment) {
+    var fields = {
+      stars: { integerValue: String(stars) },
+      at: { timestampValue: new Date().toISOString() }
+    };
+    if (comment) fields.comment = { stringValue: comment };
+    return fetch(ROOT + "/" + COL + "/" + AID + KEY, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fields: fields })
+    }).then(function (r) {
+      if (!r.ok) throw new Error("create " + r.status);
+      return r.json();
+    });
+  }
+
+  function countText(n) {
+    if (n === 1) return "تقييم واحد";
+    if (n === 2) return "تقييمان";
+    if (n >= 3 && n <= 10) return n + " تقييمات";
+    return n.toLocaleString("en-US") + " تقييمًا";
+  }
+  function fmtWhen(at) {
+    if (!at) return "";
+    var d = new Date(at);
+    if (isNaN(d.getTime())) return "";
+    try {
+      return d.toLocaleDateString("ar-EG", { year: "numeric", month: "long" });
+    } catch (e) { return ""; }
+  }
+
+  function render(list) {
+    var n = list.length, sum = 0, dist = [0, 0, 0, 0, 0];
+    list.forEach(function (r) { sum += r.stars; dist[r.stars - 1]++; });
+    if (n) {
+      var avg = sum / n;
+      el.big.textContent = avg.toFixed(1);
+      el.big.classList.add("has");
+      el.clip.style.width = ((avg / 5) * 100).toFixed(2) + "%";
+      el.count.textContent = countText(n);
+      el.sub.textContent = "تقييمات حقيقية من مستخدمي يومي، محدَّثة تلقائيًا.";
+    }
+    var bars = el.bars ? el.bars.querySelectorAll("i b") : [];
+    [5, 4, 3, 2, 1].forEach(function (s, i) {
+      var b = bars[i];
+      if (b) b.style.width = (n ? (dist[s - 1] / n) * 100 : 0).toFixed(1) + "%";
+    });
+
+    var notes = list.filter(function (r) { return r.comment && r.comment.trim(); })
+      .sort(function (a, b) { return String(b.at).localeCompare(String(a.at)); })
+      .slice(0, 3);
+    if (notes.length && el.revList && el.revEmpty) {
+      el.revList.textContent = "";
+      notes.forEach(function (r) {
+        var card = document.createElement("div");
+        card.className = "rv-card";
+        var head = document.createElement("div");
+        head.className = "rv-head";
+        var av = document.createElement("span");
+        av.className = "rv-avatar";
+        av.setAttribute("aria-hidden", "true");
+        var nm = document.createElement("span");
+        nm.className = "rv-name";
+        nm.textContent = "مستخدم يومي";
+        head.appendChild(av); head.appendChild(nm);
+        var st = document.createElement("div");
+        st.className = "stars-inline";
+        st.setAttribute("aria-label", r.stars + " من 5");
+        st.innerHTML = starRow(r.stars);
+        var tx = document.createElement("p");
+        tx.className = "rv-text";
+        tx.textContent = r.comment;                 // نص المستخدم كنص، مش HTML
+        var wh = document.createElement("p");
+        wh.className = "rv-when";
+        wh.textContent = fmtWhen(r.at);
+        card.appendChild(head); card.appendChild(st);
+        card.appendChild(tx); card.appendChild(wh);
+        el.revList.appendChild(card);
+      });
+      el.revEmpty.hidden = true;
+      el.revList.hidden = false;
+    }
+  }
+
+  function paintPick(v) {
+    var btns = el.pick.querySelectorAll(".pick-btn");
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("on", Number(btns[i].getAttribute("data-v")) <= v);
+    }
+  }
+  function showMine(v) {
+    if (el.mineStars) el.mineStars.innerHTML = starRow(v);
+    if (el.mine) el.mine.hidden = false;
+    if (el.pick) el.pick.hidden = true;
+    if (el.form) el.form.hidden = true;
+    var ask = el.cta ? el.cta.querySelector(".rate-ask") : null;
+    if (ask) ask.textContent = "تقييمك مسجَّل";
+  }
+
+  var mine = getMine();
+  if (mine) showMine(mine.stars);
+
+  /* لوحة التقييم تظهر بس لما القراءة تنجح (يعني القواعد سامحة للقراءة المجهولة).
+     أي فشل: الحالة الفاضية الصادقة تفضل، بدون رسالة خطأ. */
+  function onList(list) {
+    if (el.cta) el.cta.hidden = false;
+    var own = null;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === AID) { own = list[i]; break; }
+    }
+    if (own) { setMine(own.stars); showMine(own.stars); }
+    render(list);
+  }
+
+  if (el.pick) {
+    el.pick.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest(".pick-btn") : null;
+      if (!b) return;
+      chosen = Number(b.getAttribute("data-v"));
+      paintPick(chosen);
+      var btns = el.pick.querySelectorAll(".pick-btn");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute("aria-checked",
+          Number(btns[i].getAttribute("data-v")) === chosen ? "true" : "false");
+      }
+      if (el.form) {
+        el.form.hidden = false;
+        if (el.note) el.note.focus({ preventScroll: true });
+      }
+    });
+    el.pick.addEventListener("mouseover", function (e) {
+      var b = e.target.closest ? e.target.closest(".pick-btn") : null;
+      if (b) paintPick(Number(b.getAttribute("data-v")));
+    });
+    el.pick.addEventListener("mouseleave", function () { paintPick(chosen); });
+  }
+  if (el.cancel) {
+    el.cancel.addEventListener("click", function () {
+      chosen = 0;
+      paintPick(0);
+      if (el.form) el.form.hidden = true;
+      if (el.msg) { el.msg.className = "rate-msg"; el.msg.textContent = ""; }
+    });
+  }
+  if (el.form) {
+    el.form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!chosen || sending) return;
+      sending = true;
+      if (el.send) el.send.disabled = true;
+      if (el.msg) { el.msg.className = "rate-msg"; el.msg.textContent = "جارٍ الإرسال…"; }
+      var comment = el.note ? String(el.note.value || "").trim().slice(0, NOTE_MAX) : "";
+      createRating(chosen, comment).then(function () {
+        setMine(chosen);
+        showMine(chosen);
+        if (el.msg) { el.msg.className = "rate-msg"; el.msg.textContent = "تم تسجيل تقييمك. شكرًا لك."; }
+        dropCache();
+        return fetchAll().then(function (docs) {
+          var list = parseList(docs);
+          setCache(list);
+          onList(list);
+        });
+      }).catch(function () {
+        sending = false;
+        if (el.send) el.send.disabled = false;
+        if (el.msg) {
+          el.msg.className = "rate-msg err";
+          el.msg.textContent = "تعذّر إرسال التقييم. تحقّق من الاتصال وحاول مرة أخرى.";
+        }
+      });
+    });
+  }
+
+  var cached = getCache();
+  if (cached) onList(cached);
+  else fetchAll().then(function (docs) {
+    var list = parseList(docs);
+    setCache(list);
+    onList(list);
+  }).catch(function () {});                  // فشل القراءة: الحالة الفاضية تفضل
+})();
+</script>
+</body>
+</html>
