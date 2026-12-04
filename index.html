@@ -626,7 +626,12 @@ const YAWMI_RATINGS = {
   /* لما يكون في باراميتر قبل المفتاح، المفتاح لازم يتوصل بـ & مش ؟ */
   var QK  = LIVE ? ("&key=" + encodeURIComponent(fb.apiKey)) : "";
   var COL = CFG.collection || "yawmi_ratings";
-  var STATS = CFG.statsDoc || "yawmi_stats/downloads";
+  var STATS = CFG.statsDoc || "stats/downloads";
+  /* مستند الإحصاء مساره "مجموعة/معرّف": الإنشاء بيتم على المجموعة
+     بـ documentId، والتحديث على المستند نفسه. */
+  var ST_SLASH = STATS.lastIndexOf("/");
+  var STATS_COL = ST_SLASH > 0 ? STATS.slice(0, ST_SLASH) : "stats";
+  var STATS_ID  = ST_SLASH > 0 ? STATS.slice(ST_SLASH + 1) : "downloads";
   var MAX = CFG.maxDocs || 500;
   var NOTE_MAX = CFG.noteMax || 300;
   var STAR_PATH = "m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.5 6.4 19.8l1.3-6.2L3 9.3l6.3-.7Z";
@@ -688,7 +693,7 @@ const YAWMI_RATINGS = {
         var next = Math.max(0, Math.round(cur)) + 1;
         var body = JSON.stringify({ fields: { count: { integerValue: String(next) } } });
         var write = (cur === null)
-          ? fetch(ROOT + "/" + STATS + "?documentId=downloads" + QK, {
+          ? fetch(ROOT + "/" + STATS_COL + "?documentId=" + encodeURIComponent(STATS_ID) + QK, {
               method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, body: body })
           : fetch(ROOT + "/" + STATS + "?updateMask.fieldPaths=count" + QK, {
               method: "PATCH", headers: { "Content-Type": "application/json" }, keepalive: true, body: body });
