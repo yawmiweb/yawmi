@@ -63,6 +63,7 @@ a{color:inherit}
 
 /* ---------- top: posters + app row ---------- */
 .top{padding-block:18px 6px}
+.top .strip{margin-top:22px}
 .strip{
   display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
   -webkit-overflow-scrolling:touch;scrollbar-width:none;
@@ -328,29 +329,13 @@ const YAWMI_RATINGS = {
 <main class="page">
 
   <div class="top">
-    <div class="strip" id="hero-strip" aria-label="لقطات من التطبيق">
-      <figure class="poster"><img src="assets/01-adhan.webp" width="1080" height="1920" alt="ملصق تطبيق يومي: الأذان"></figure>
-      <figure class="poster"><img src="assets/02-ayah.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: أدوات الآية"></figure>
-      <figure class="poster"><img src="assets/03-listen.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: الاستماع"></figure>
-      <figure class="poster"><img src="assets/04-tasbih.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: السبحة"></figure>
-      <figure class="poster"><img src="assets/05-adhkar-dua.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: الأذكار والأدعية"></figure>
-      <figure class="poster"><img src="assets/06-prophets.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: قصص الأنبياء"></figure>
-      <figure class="poster"><img src="assets/07-more.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: المزيد"></figure>
-      <figure class="poster"><img src="assets/08-hadith.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: الحديث"></figure>
-      <figure class="poster"><img src="assets/09-mem.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: التحفيظ"></figure>
-      <figure class="poster"><img src="assets/10-times.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: مواقيت الصلاة"></figure>
-      <figure class="poster"><img src="assets/12-tafsir.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: التفسير"></figure>
-      <figure class="poster"><img src="assets/13-allinone.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: كل الأدوات"></figure>
-      <figure class="poster"><img src="assets/14-reminders.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: التنبيهات"></figure>
-    </div>
-
     <div class="appcol">
       <div class="head-row">
         <img class="app-icon" src="assets/yawmi-icon-256.webp" width="256" height="221" alt="أيقونة تطبيق يومي">
         <div class="head-txt">
           <h1 class="app-name">يومي</h1>
           <p class="app-sub">رفيقك الإسلامي</p>
-          <p class="app-dev">يوسف حمادة</p>
+          <p class="app-dev">يومي</p>
           <div class="meta-line">
             <span class="free-badge">مجاني</span>
             <span class="dot" aria-hidden="true">•</span>
@@ -379,14 +364,21 @@ const YAWMI_RATINGS = {
         <span>التطبيق غير متاح على Google Play حاليًا، والتحميل من هذه الصفحة هو المصدر الرسمي.</span>
       </p>
     </div>
-  </div>
 
-  <div class="shots-block">
-    <div class="shots" role="region" aria-label="لقطات من التطبيق">
-      <figure class="shot"><div class="frame"><picture><source type="image/webp" srcset="assets/screen-home.webp"><img src="assets/screen-home.png" width="780" height="1688" alt="الصفحة الرئيسية: الصلاة القادمة ومواقيت اليوم"></picture></div></figure>
-      <figure class="shot"><div class="frame"><picture><source type="image/webp" srcset="assets/screen-reader.webp"><img src="assets/screen-reader.png" width="780" height="1688" alt="صفحة المصحف مع أدوات الآية"></picture></div></figure>
-      <figure class="shot"><div class="frame"><picture><source type="image/webp" srcset="assets/screen-memorize.webp"><img src="assets/screen-memorize.png" width="780" height="1688" alt="صفحة التحفيظ: الحفظ الجديد والتسميع والمراجعة"></picture></div></figure>
-      <figure class="shot"><div class="frame"><picture><source type="image/webp" srcset="assets/screen-times.webp"><img src="assets/screen-times.png" width="780" height="1688" alt="صفحة مواقيت الصلاة وإعدادات الأذان"></picture></div></figure>
+    <div class="strip" id="hero-strip" aria-label="ملصقات التطبيق">
+      <figure class="poster"><img src="assets/01-adhan.webp" width="1080" height="1920" alt="ملصق تطبيق يومي: الأذان"></figure>
+      <figure class="poster"><img src="assets/02-ayah.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: أدوات الآية"></figure>
+      <figure class="poster"><img src="assets/03-listen.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: الاستماع"></figure>
+      <figure class="poster"><img src="assets/04-tasbih.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: السبحة"></figure>
+      <figure class="poster"><img src="assets/05-adhkar-dua.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: الأذكار والأدعية"></figure>
+      <figure class="poster"><img src="assets/06-prophets.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: قصص الأنبياء"></figure>
+      <figure class="poster"><img src="assets/07-more.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: المزيد"></figure>
+      <figure class="poster"><img src="assets/08-hadith.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: الحديث"></figure>
+      <figure class="poster"><img src="assets/09-mem.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: التحفيظ"></figure>
+      <figure class="poster"><img src="assets/10-times.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: مواقيت الصلاة"></figure>
+      <figure class="poster"><img src="assets/12-tafsir.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: التفسير"></figure>
+      <figure class="poster"><img src="assets/13-allinone.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: كل الأدوات"></figure>
+      <figure class="poster"><img src="assets/14-reminders.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: التنبيهات"></figure>
     </div>
   </div>
 
@@ -671,25 +663,26 @@ const YAWMI_RATINGS = {
     if (typeof YAWMI_APK_READY !== "undefined" && !YAWMI_APK_READY) return;
     fetch(ROOT + "/" + STATS + KEY, { headers: { "Accept": "application/json" } })
       .then(function (r) {
-        if (r.status === 404) return 0;
+        if (r.status === 404) return null;
         if (!r.ok) throw new Error("stats " + r.status);
         return r.json();
       })
       .then(function (j) {
-        var cur = (typeof j === "number") ? 0 : (numField(j && j.fields && j.fields.count) || 0);
+        var cur = (j === null) ? null : (numField(j && j.fields && j.fields.count) || 0);
         var next = Math.max(0, Math.round(cur)) + 1;
-        return fetch(ROOT + "/" + STATS + KEY, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          keepalive: true,
-          body: JSON.stringify({ fields: { count: { integerValue: String(next) } } })
-        }).then(function (r2) {
+        var body = JSON.stringify({ fields: { count: { integerValue: String(next) } } });
+        var write = (cur === null)
+          ? fetch(ROOT + "/" + STATS + "?documentId=downloads" + KEY, {
+              method: "POST", headers: { "Content-Type": "application/json" }, keepalive: true, body: body })
+          : fetch(ROOT + "/" + STATS + "?updateMask.fieldPaths=count" + KEY, {
+              method: "PATCH", headers: { "Content-Type": "application/json" }, keepalive: true, body: body });
+        return write.then(function (r2) {
           if (r2.ok) showDownloads(next);
         });
       })
       .catch(function () {});                       // الفشل صامت: التزيل مبيتقفش
   }
-  var installBtn = document.getElementById("apk-download");
+  var installBtn = document.getElementById("apk-primary");
   if (installBtn) installBtn.addEventListener("click", bumpDownloads);
   readDownloads();
 
@@ -801,11 +794,12 @@ const YAWMI_RATINGS = {
       at: { timestampValue: new Date().toISOString() }
     };
     if (comment) fields.comment = { stringValue: comment };
-    return fetch(ROOT + "/" + COL + "/" + AID + KEY, {
-      method: "PUT",
+    return fetch(ROOT + "/" + COL + "?documentId=" + encodeURIComponent(AID) + KEY, {
+      method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ fields: fields })
     }).then(function (r) {
+      if (r.status === 409) return { already: true };
       if (!r.ok) throw new Error("create " + r.status);
       return r.json();
     });
