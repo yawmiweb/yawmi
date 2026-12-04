@@ -62,8 +62,8 @@ a{color:inherit}
 .sec h2::before{content:"";width:8px;height:8px;background:var(--accent-soft);transform:rotate(45deg);border-radius:1.5px;flex:0 0 auto}
 
 /* ---------- top: posters + app row ---------- */
-.top{padding-block:18px 6px}
-.top .strip{margin-top:22px}
+.top{padding-block:22px 6px}
+.top .strip{margin-top:20px}
 .strip{
   display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
   -webkit-overflow-scrolling:touch;scrollbar-width:none;
@@ -79,18 +79,18 @@ a{color:inherit}
 .feature{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:0 0 16px}
 
 .appcol{padding-block:20px 0}
-.head-row{display:flex;gap:15px;align-items:flex-start}
+.head-row{display:flex;gap:16px;align-items:center}
 .app-icon{
   width:clamp(76px,21vw,92px);height:auto;flex:0 0 auto;
   padding:7px;border-radius:20px;background:var(--icon-tile);
   box-shadow:var(--shadow),0 0 0 1px rgba(168,135,76,.2);
 }
-.head-txt{min-width:0;padding-top:2px}
+.head-txt{min-width:0}
 .app-name{
   font-family:var(--font-head);font-weight:800;color:var(--heading);
   font-size:clamp(24px,6.4vw,28px);line-height:1.3;margin:0;
 }
-.app-sub{margin:0;font-size:14px;color:var(--muted);line-height:1.5}
+.app-sub{margin:4px 0 0;font-size:14px;color:var(--muted);line-height:1.5}
 .app-dev{margin:6px 0 0;font-size:14px;font-weight:700;color:var(--accent)}
 .meta-line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:9px}
 .free-badge{
@@ -102,7 +102,7 @@ a{color:inherit}
 .dot{color:var(--faint);font-size:11px}
 .note-inline{color:var(--muted);font-size:13.5px}
 
-.actions{display:flex;gap:10px;margin-top:20px;align-items:center}
+.actions{display:flex;gap:10px;margin-top:18px;align-items:center}
 .install{
   flex:1 1 0;display:flex;white-space:nowrap;align-items:center;justify-content:center;gap:9px;
   min-height:50px;padding:0 18px;
@@ -130,7 +130,9 @@ a{color:inherit}
 }
 .apk-msg{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--heading);font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .apk-msg[hidden]{display:none!important}
-.install-note{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.appnotes{margin-top:14px}
+.install-note{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.appnotes .store-note{margin-top:10px}
 .store-note{
   display:flex;gap:8px;align-items:flex-start;margin:12px 0 0;
   font-size:12.5px;line-height:1.7;color:var(--muted);
@@ -273,6 +275,8 @@ a{color:inherit}
 footer{border-block-start:1px solid var(--line);background:var(--card-2);margin-top:6px}
 .foot-inner{padding-block:22px 28px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
 .foot-brand{font-family:var(--font-head);font-weight:700;color:var(--heading);font-size:14px}
+.support-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:14px;color:var(--outline)}
+.support-soon{flex:0 0 auto;font-size:12.5px;color:var(--muted);background:var(--card-2);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
 .foot-dev{margin:0;font-size:12px;color:var(--muted)}
 .foot-copy{margin:0;font-size:11.5px;color:var(--faint)}
 
@@ -336,11 +340,6 @@ const YAWMI_RATINGS = {
         <div class="head-txt">
           <h1 class="app-name">يومي</h1>
           <p class="app-sub">رفيقك الإسلامي</p>
-          <div class="meta-line">
-            <span class="free-badge">مجاني</span>
-            <span class="dot" aria-hidden="true">•</span>
-            <span class="note-inline">بدون إعلانات</span>
-          </div>
         </div>
       </div>
 
@@ -357,12 +356,7 @@ const YAWMI_RATINGS = {
         </a>
         <a class="update-link" id="apk-update" href="https://example.com/yawmi.apk" hidden>تحديث</a>
       </div>
-      <p class="install-note" id="apk-note">تحميل مباشر لملف APK لأندرويد. إن ظهر تحذير، فاسمح بالتثبيت من المتصفح مرة واحدة.</p>
       <p class="apk-msg" id="apk-msg" role="status" hidden>ملف التطبيق لم يُنشر بعد. سيبدأ التحميل من هنا بمجرد رفع الملف النهائي.</p>
-      <p class="store-note">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.6"/></svg>
-        <span>التطبيق غير متاح على Google Play حاليًا، والتحميل من هذه الصفحة هو المصدر الرسمي.</span>
-      </p>
     </div>
 
     <div class="strip" id="hero-strip" aria-label="ملصقات التطبيق">
@@ -379,6 +373,14 @@ const YAWMI_RATINGS = {
       <figure class="poster"><img src="assets/12-tafsir.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: التفسير"></figure>
       <figure class="poster"><img src="assets/13-allinone.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: كل الأدوات"></figure>
       <figure class="poster"><img src="assets/14-reminders.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: التنبيهات"></figure>
+    </div>
+
+    <div class="appnotes">
+      <p class="install-note" id="apk-note">تحميل مباشر لملف APK لأندرويد. إن ظهر تحذير، فاسمح بالتثبيت من المتصفح مرة واحدة.</p>
+      <p class="store-note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.6"/></svg>
+        <span>التطبيق غير متاح على Google Play حاليًا، والتحميل من هذه الصفحة هو المصدر الرسمي.</span>
+      </p>
     </div>
   </div>
 
@@ -520,10 +522,10 @@ const YAWMI_RATINGS = {
 
   <section class="sec" aria-labelledby="support-title">
     <h2 id="support-title">دعم التطبيق</h2>
-    <details class="support">
-      <summary>التواصل والدعم<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-      <p>وسيلة التواصل ستُضاف هنا قريبًا.</p>
-    </details>
+    <div class="support-row">
+      <span>التواصل والدعم</span>
+      <span class="support-soon">قريبًا</span>
+    </div>
   </section>
 </main>
 
