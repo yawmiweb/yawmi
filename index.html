@@ -5,9 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>يومي — رفيقك الإسلامي</title>
 <meta name="description" content="يومي: تطبيق إسلامي مجاني يجمع المصحف والأذكار ومواقيت الصلاة والتحفيظ. تحميل مباشر لملف APK، بدون إعلانات وبدون تسجيل.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fbf8f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0f1312" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbf8f1">
 <link rel="icon" href="assets/favicon.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -44,34 +43,6 @@
   --font-head:"Noto Kufi Arabic","Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",Roboto,Tahoma,Arial,sans-serif;
   --pad:clamp(16px,4.5vw,24px);
 }
-/* ---------- dark theme (follows the device) ---------- */
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0f1312;
-    --card:#181d1b;
-    --card-2:#1f2523;
-    --line:#2a312f;
-    --ink:#e7edea;
-    --muted:#a2b0ab;
-    --faint:#7f8d88;
-    --heading:#f1f5f3;
-    --accent:#d4ba8a;
-    --accent-soft:#d4ba8a;
-    --btn-bg:#d4ba8a;
-    --btn-ink:#00302c;
-    --btn-hover:#e2cda3;
-    --outline:#d4ba8a;
-    --badge-bg:#1c2a27;
-    --badge-ink:#cfe4de;
-    --badge-line:#2c403b;
-    --track:#22302c;
-    --star-off:#3a4643;
-    --icon-tile:#fbf8f1;
-    --shadow:0 10px 24px -14px rgba(0,0,0,.8);
-    --frame-a:#26332f;--frame-b:#0b0f0e;
-    --honest-a:#12413b;--honest-b:#0b2a27;
-  }
-}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
@@ -92,9 +63,19 @@ a{color:inherit}
 
 /* ---------- top: posters + app row ---------- */
 .top{padding-block:18px 6px}
-.posters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.poster{margin:0;border-radius:18px;overflow:hidden;background:var(--card-2);aspect-ratio:9/16;box-shadow:var(--shadow)}
+.strip{
+  display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none;
+  padding-inline:var(--pad);scroll-padding-inline:var(--pad);
+  margin-inline:calc(var(--pad) * -1);padding-block:2px 6px;
+}
+.strip::-webkit-scrollbar{display:none}
+.poster{
+  flex:0 0 auto;width:76vw;max-width:300px;margin:0;scroll-snap-align:start;
+  border-radius:18px;overflow:hidden;background:var(--card-2);aspect-ratio:9/16;box-shadow:var(--shadow);
+}
 .poster img{width:100%;height:100%;object-fit:cover}
+.feature{width:100%;height:auto;border-radius:16px;border:1px solid var(--line);margin:0 0 16px}
 
 .appcol{padding-block:20px 0}
 .head-row{display:flex;gap:15px;align-items:flex-start}
@@ -120,7 +101,7 @@ a{color:inherit}
 .dot{color:var(--faint);font-size:11px}
 .note-inline{color:var(--muted);font-size:13.5px}
 
-.actions{display:flex;gap:10px;margin-top:20px}
+.actions{display:flex;gap:10px;margin-top:20px;align-items:center}
 .install{
   flex:1 1 0;display:flex;white-space:nowrap;align-items:center;justify-content:center;gap:9px;
   min-height:50px;padding:0 18px;
@@ -130,21 +111,21 @@ a{color:inherit}
 }
 .install:hover{background:var(--btn-hover)}
 .install:active{transform:scale(.99)}
-.install svg,.open-app svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.open-row{flex:1 1 0;display:flex}
-.open-row[hidden]{display:none!important}
-.open-app{
-  flex:1;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;
-  min-height:50px;padding:0 12px;text-decoration:none;
+.install svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.install .ic[hidden]{display:none}
+.update-link{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:center;white-space:nowrap;
+  min-height:50px;padding:0 18px;text-decoration:none;
   color:var(--outline);border:1px solid var(--line);border-radius:999px;
-  font-family:var(--font-head);font-weight:700;font-size:15px;
+  font-family:var(--font-head);font-weight:700;font-size:14px;
   transition:background .15s ease;
 }
-.open-app:hover{background:var(--card-2)}
-.install:focus-visible,.open-app:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
+.update-link:hover{background:var(--card-2)}
+.update-link[hidden]{display:none!important}
+.install:focus-visible,.update-link:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
 @media (max-width:359px){
   .actions{flex-direction:column}
-  .install,.open-row{flex:0 0 auto;width:100%}
+  .install,.update-link{flex:0 0 auto;width:100%}
 }
 .apk-msg{margin:10px 0 0;font-size:12.5px;line-height:1.7;color:var(--heading);font-weight:700;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .apk-msg[hidden]{display:none!important}
@@ -212,7 +193,6 @@ a{color:inherit}
 .rate-cancel{appearance:none;background:none;border:1px solid var(--line);cursor:pointer;min-height:42px;padding:0 16px;border-radius:999px;color:var(--muted);font-family:var(--font);font-size:13.5px}
 .rate-msg{margin:10px 0 0;font-size:13px;color:var(--muted);min-height:1em}
 .rate-msg.err{color:#b4423a}
-@media (prefers-color-scheme:dark){.rate-msg.err{color:#e88a80}}
 .mine{margin-top:14px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .mine[hidden]{display:none!important}
 .stars-inline{display:flex;gap:3px;direction:ltr;width:max-content;margin-top:8px}
@@ -302,10 +282,13 @@ footer{border-block-start:1px solid var(--line);background:var(--card-2);margin-
   .sec{padding-block:28px}
   .new{max-width:620px}
 }
+@media (min-width:720px){
+  .strip .poster{width:232px;max-width:none}
+}
 @media (min-width:860px){
-  .top{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:40px;align-items:start;padding-block:28px 10px}
-  .appcol{order:-1;padding-block:10px 0}
-  .posters{gap:14px}
+  .top{padding-block:26px 10px}
+  .appcol{padding-block:24px 0}
+  .head-row{gap:20px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -345,9 +328,20 @@ const YAWMI_RATINGS = {
 <main class="page">
 
   <div class="top">
-    <div class="posters">
-      <figure class="poster"><picture><source type="image/webp" srcset="assets/poster-1.webp"><img src="assets/poster-1.png" width="1080" height="1920" alt="ملصق تطبيق يومي: الصفحة الرئيسية"></picture></figure>
-      <figure class="poster"><picture><source type="image/webp" srcset="assets/poster-2.webp"><img src="assets/poster-2.png" width="1080" height="1920" alt="ملصق تطبيق يومي: المصحف"></picture></figure>
+    <div class="strip" id="hero-strip" aria-label="لقطات من التطبيق">
+      <figure class="poster"><img src="assets/01-adhan.webp" width="1080" height="1920" alt="ملصق تطبيق يومي: الأذان"></figure>
+      <figure class="poster"><img src="assets/02-ayah.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: أدوات الآية"></figure>
+      <figure class="poster"><img src="assets/03-listen.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: الاستماع"></figure>
+      <figure class="poster"><img src="assets/04-tasbih.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: السبحة"></figure>
+      <figure class="poster"><img src="assets/05-adhkar-dua.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: الأذكار والأدعية"></figure>
+      <figure class="poster"><img src="assets/06-prophets.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: قصص الأنبياء"></figure>
+      <figure class="poster"><img src="assets/07-more.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: المزيد"></figure>
+      <figure class="poster"><img src="assets/08-hadith.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: الحديث"></figure>
+      <figure class="poster"><img src="assets/09-mem.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: التحفيظ"></figure>
+      <figure class="poster"><img src="assets/10-times.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: مواقيت الصلاة"></figure>
+      <figure class="poster"><img src="assets/12-tafsir.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: التفسير"></figure>
+      <figure class="poster"><img src="assets/13-allinone.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: كل الأدوات"></figure>
+      <figure class="poster"><img src="assets/14-reminders.webp" width="1080" height="1920" loading="lazy" alt="ملصق تطبيق يومي: التنبيهات"></figure>
     </div>
 
     <div class="appcol">
@@ -366,21 +360,17 @@ const YAWMI_RATINGS = {
       </div>
 
       <div class="actions">
-        <!-- الرابط الأساسي بيروح للـ APK مباشرة، والـ script في آخر الصفحة
-             بيحوّله لـ intent:// على أندرويد: لو التطبيق متثبت يفتحه، ولو مش
-             متثبت ينزّل الـ APK من browser_fallback_url.
+        <!-- زرار واحد أساسي: تثبيت أول مرة، وبعد كده افتح التطبيق على أندرويد.
+             الفتح بيستخدم intent:// مع browser_fallback_url للـ APK، فلو
+             التطبيق مش متثبت على الجهاز التحميل بيبدأ بدل رسالة خطأ.
              نوع الملف (application/vnd.android.package-archive) بيحدده
              السيرفر في هيدر Content-Type، مش الصفحة. -->
-        <a class="install" id="apk-download" href="https://example.com/yawmi.apk" type="application/vnd.android.package-archive">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="m7.8 10.2 4.2 4.2 4.2-4.2"/><path d="M5 19h14"/></svg>
-          تثبيت
+        <a class="install" id="apk-primary" href="https://example.com/yawmi.apk" type="application/vnd.android.package-archive">
+          <svg class="ic" id="ic-dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="m7.8 10.2 4.2 4.2 4.2-4.2"/><path d="M5 19h14"/></svg>
+          <svg class="ic" id="ic-open" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>
+          <span id="apk-primary-label">تثبيت</span>
         </a>
-        <div class="open-row" id="open-row" hidden>
-          <a class="open-app" id="open-app" href="https://example.com/yawmi.apk">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>
-            افتح التطبيق
-          </a>
-        </div>
+        <a class="update-link" id="apk-update" href="https://example.com/yawmi.apk" hidden>تحديث</a>
       </div>
       <p class="install-note" id="apk-note">تحميل مباشر لملف APK لأندرويد. إن ظهر تحذير، فاسمح بالتثبيت من المتصفح مرة واحدة.</p>
       <p class="apk-msg" id="apk-msg" role="status" hidden>ملف التطبيق لم يُنشر بعد. سيبدأ التحميل من هنا بمجرد رفع الملف النهائي.</p>
@@ -491,6 +481,7 @@ const YAWMI_RATINGS = {
 
   <section class="sec" aria-labelledby="about-title">
     <h2 id="about-title">لمحة عن هذا التطبيق</h2>
+    <img class="feature" src="assets/00-feature.webp" width="1024" height="500" alt="لمحة عن تطبيق يومي">
     <p class="intro">يومي تطبيق إسلامي مجاني يجمع المصحف والأذكار ومواقيت الصلاة والتحفيظ في مكان واحد، بواجهة عربية بسيطة وتصميم هادئ يساعدك على الاستمرار.</p>
     <p class="intro">بدون إعلانات، وبدون تسجيل، ولا نجمع أي بيانات عنك.</p>
     <ul class="desc-list">
@@ -553,36 +544,60 @@ const YAWMI_RATINGS = {
 
 <script>
 (function () {
-  var install = document.getElementById("apk-download");
-  var open = document.getElementById("open-app");
-  var msg = document.getElementById("apk-msg");
-  var note = document.getElementById("apk-note");
+  var primary = document.getElementById("apk-primary");
+  var label   = document.getElementById("apk-primary-label");
+  var update  = document.getElementById("apk-update");
+  var icDl    = document.getElementById("ic-dl");
+  var icOpen  = document.getElementById("ic-open");
+  var msg     = document.getElementById("apk-msg");
+  var note    = document.getElementById("apk-note");
+  var KEY     = "yawmi.downloaded";
+  var isAndroid = /Android/i.test(navigator.userAgent);
+  var seen = false;
+  try { seen = window.localStorage.getItem(KEY) === "1"; } catch (err) {}
 
-  /* مفيش ملف APK منشور: الزرار ميفتحش حاجة، ويقول الحقيقة بوضوح */
+  function intentUrl(fallback) {
+    return "intent://#Intent;package=" + YAWMI_PACKAGE +
+           ";S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
+  }
+
+  /* مفيش ملف APK منشور: زرار واحد بعرض الصفحة، يقول الحقيقة بوضوح،
+     والعلم بتاع "نزّل قبل كده" ميتكتبش خالص. */
   if (!YAWMI_APK_READY) {
     if (note) note.hidden = true;
     if (msg) msg.hidden = false;
-    if (install) install.setAttribute("aria-disabled", "true");
+    if (update) update.hidden = true;
+    if (primary) {
+      primary.setAttribute("aria-disabled", "true");
+      primary.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (msg) {
+          msg.hidden = false;
+          try { msg.scrollIntoView({ block: "nearest" }); } catch (err) {}
+        }
+      });
+    }
+    return;
   }
 
-  if (/Android/i.test(navigator.userAgent)) {
-    var fallback = YAWMI_APK_READY ? YAWMI_APK_URL : "https://yawmiweb.github.io/yawmi/";
-    var intent = "intent://#Intent;package=" + YAWMI_PACKAGE +
-                 ";S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
-    if (open) open.setAttribute("href", intent);
-    if (YAWMI_APK_READY && install) install.setAttribute("href", intent);
-    var row = document.getElementById("open-row");
-    if (row) row.hidden = false;
+  if (update) {
+    update.hidden = false;
+    update.setAttribute("href", YAWMI_APK_URL);
   }
 
-  if (install) {
-    install.addEventListener("click", function (e) {
-      if (YAWMI_APK_READY) return;
-      e.preventDefault();
-      if (msg) {
-        msg.hidden = false;
-        try { msg.scrollIntoView({ block: "nearest" }); } catch (err) {}
-      }
+  /* أندرويد وبعد أول تحميل: الزرار الأساسي يفتح التطبيق */
+  if (seen && isAndroid) {
+    if (label) label.textContent = "افتح التطبيق";
+    if (icDl) icDl.hidden = true;
+    if (icOpen) icOpen.hidden = false;
+    if (primary) primary.setAttribute("href", intentUrl(YAWMI_APK_URL));
+    return;
+  }
+
+  if (primary) {
+    primary.setAttribute("href", YAWMI_APK_URL);
+    primary.addEventListener("click", function () {
+      try { window.localStorage.setItem(KEY, "1"); } catch (err) {}
     });
   }
 })();
