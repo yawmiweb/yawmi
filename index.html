@@ -115,10 +115,6 @@ a{color:inherit}
 .install svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .install .ic[hidden]{display:none}
 .install:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
-.apk-direct{margin:10px 0 0;text-align:center;font-size:13.5px;line-height:1.6}
-.apk-direct[hidden]{display:none!important}
-.apk-direct a{color:var(--heading);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent-soft)}
-.apk-direct a:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px;border-radius:6px}
 @media (max-width:359px){
   .actions{flex-direction:column}
   .install{flex:0 0 auto;width:100%}
@@ -351,20 +347,16 @@ const YAWMI_RATINGS = {
       </div>
 
       <div class="actions">
-        <!-- زرار واحد أساسي: تنزيل أول مرة، وبعد كده افتح التطبيق على أندرويد.
-             الفتح بيستخدم intent:// مع browser_fallback_url للـ APK، فلو
-             التطبيق مش متثبت على الجهاز التحميل بيبدأ بدل رسالة خطأ.
+        <!-- زرار واحد بس: «تثبيت» بينزّل ملف الـ APK الحالي على طول.
+             مفيش حالة "افتح التطبيق" ومفيش "تحديث": التحديث هو نفس الزرار،
+             وأندرويد بيثبّت النسخة الجديدة فوق القديمة من غير ما تشيلها.
              نوع الملف (application/vnd.android.package-archive) بيحدده
              السيرفر في هيدر Content-Type، مش الصفحة. -->
         <a class="install" id="apk-primary" href="https://example.com/yawmi.apk" type="application/vnd.android.package-archive">
           <svg class="ic" id="ic-dl" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10"/><path d="m7.8 10.2 4.2 4.2 4.2-4.2"/><path d="M5 19h14"/></svg>
-          <svg class="ic" id="ic-open" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>
-          <span id="apk-primary-label">تنزيل</span>
+          <span id="apk-primary-label">تثبيت</span>
         </a>
       </div>
-      <!-- لينك دائم لملف الـ APK: بيبان في الحالتين (تنزيل / افتح التطبيق)
-           عشان اللي التطبيق متثبت عنده يبقى عنده طريق مباشر للملف الجديد. -->
-      <p class="apk-direct" id="apk-direct-wrap"><a id="apk-direct" href="https://example.com/yawmi.apk">تحميل APK مباشر</a></p>
       <p class="apk-msg" id="apk-msg" role="status" hidden>ملف التطبيق لم يُنشر بعد. سيبدأ التحميل من هنا بمجرد رفع الملف النهائي.</p>
     </div>
 
@@ -506,8 +498,8 @@ const YAWMI_RATINGS = {
     <table class="info">
       <tbody>
         <tr><th scope="row">الإصدار</th><td>1.0</td></tr>
-        <tr><th scope="row">الحجم</th><td>70.6 ميجابايت</td></tr>
-        <tr><th scope="row">تاريخ التحديث</th><td>5 ديسمبر 2026</td></tr>
+        <tr><th scope="row">الحجم</th><td>70.9 ميجابايت</td></tr>
+        <tr><th scope="row">تاريخ التحديث</th><td>6 ديسمبر 2026</td></tr>
         <tr><th scope="row">إصدار أندرويد المطلوب</th><td>7.0</td></tr>
         <tr><th scope="row">عمليات التزيل</th><td id="dl-count">0</td></tr>
         <tr><th scope="row">عمليات الشراء داخل التطبيق</th><td>لا</td></tr>
@@ -549,30 +541,15 @@ const YAWMI_RATINGS = {
 (function () {
   var primary = document.getElementById("apk-primary");
   var label   = document.getElementById("apk-primary-label");
-  var icDl    = document.getElementById("ic-dl");
-  var icOpen  = document.getElementById("ic-open");
   var msg     = document.getElementById("apk-msg");
   var note    = document.getElementById("apk-note");
-  var direct  = document.getElementById("apk-direct");
-  var directWrap = document.getElementById("apk-direct-wrap");
-  var KEY     = "yawmi.downloaded";
-  /* لو التطبيق مش متثبت على الجهاز، المسار ده هو اللي يفتح بدل تحميل APK تاني. */
-  var NOT_INSTALLED = "#not-installed";
-  var fallbackUrl = location.origin + location.pathname + NOT_INSTALLED;
-  var isAndroid = /Android/i.test(navigator.userAgent);
-  var seen = false;
-  try { seen = window.localStorage.getItem(KEY) === "1"; } catch (err) {}
 
-  function intentUrl(fallback) {
-    return "intent://#Intent;package=" + YAWMI_PACKAGE +
-           ";S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
-  }
-
-  /* مفيش ملف APK منشور: زرار واحد بعرض الصفحة، يقول الحقيقة بوضوح،
-     والعلم بتاع "نزّل قبل كده" ميتكتبش خالص. */
+  /* زرار واحد بس: «تثبيت» بينزّل ملف الـ APK الحالي على طول.
+     مفيش حالة "افتح التطبيق"، مفيش "تحديث"، ومفيش عدّاد "نزّل قبل كده":
+     كل زائر بيشوف نفس الحاجة. التحديث هو نفس الزرار، وأندرويد بيثبّت
+     النسخة الجديدة فوق القديمة من غير ما تشيل التطبيق. */
   if (!YAWMI_APK_READY) {
     if (note) note.hidden = true;
-    if (directWrap) directWrap.hidden = true;
     if (msg) msg.hidden = false;
     if (primary) {
       primary.setAttribute("aria-disabled", "true");
@@ -587,58 +564,8 @@ const YAWMI_RATINGS = {
     return;
   }
 
-  /* التطبيق مش متثبت: بدل ما ينزّل 74 ميجا تاني، الصفحة بتقول الحقيقة
-     وتوجّه للتحميل. الحالة دي بتيجي من browser_fallback_url بتاع intent. */
-  /* الزرار ليه حالتين بس: تنزيل، وافتح التطبيق. */
-  /* الأيقونات SVG: خاصية hidden مابتأثرش عليها، فلازم السمة نفسها. */
-  function setIcon(open) {
-    if (icDl) {
-      if (open) { icDl.setAttribute("hidden", ""); } else { icDl.removeAttribute("hidden"); }
-    }
-    if (icOpen) {
-      if (open) { icOpen.removeAttribute("hidden"); } else { icOpen.setAttribute("hidden", ""); }
-    }
-  }
-  function setDownload() {
-    if (label) label.textContent = "تنزيل";
-    setIcon(false);
-    if (primary) primary.setAttribute("href", YAWMI_APK_URL);
-  }
-  function setOpen() {
-    if (label) label.textContent = "افتح التطبيق";
-    setIcon(true);
-    if (primary) primary.setAttribute("href", intentUrl(fallbackUrl));
-  }
-
-  /* التطبيق مش متثبت على الجهاز: intent بيرجع للصفحة دي بدل ما ينزّل 74 ميجا.
-     هنا بنقول الحقيقة وبنرجّع الزرار لتنزيل، عشان يبقى قدامه طريق واضح. */
-  function showNotInstalled() {
-    if (location.hash !== NOT_INSTALLED) return false;
-    if (msg) {
-      msg.textContent = "التطبيق غير مثبّت على هذا الجهاز. نزّل الملف وثبّته، وبعدها يفتح الزرار التطبيق.";
-      msg.hidden = false;
-      try { msg.scrollIntoView({ block: "nearest" }); } catch (err) {}
-    }
-    setDownload();
-    return true;
-  }
-
-  function render() {
-    if (showNotInstalled()) return;
-    if (seen && isAndroid) { setOpen(); } else { setDownload(); }
-  }
-
-  /* اللينك المباشر دايمًا بيشاور على ملف الـ APK، في أي حالة للزرار الأساسي. */
-  if (direct) direct.setAttribute("href", YAWMI_APK_URL);
-
-  render();
-  window.addEventListener("hashchange", render);
-
-  if (primary) {
-    primary.addEventListener("click", function () {
-      try { window.localStorage.setItem(KEY, "1"); } catch (err) {}
-    });
-  }
+  if (label) label.textContent = "تثبيت";
+  if (primary) primary.setAttribute("href", YAWMI_APK_URL);
 })();
 </script>
 
