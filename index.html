@@ -115,6 +115,10 @@ a{color:inherit}
 .install svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .install .ic[hidden]{display:none}
 .install:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px}
+.apk-direct{margin:10px 0 0;text-align:center;font-size:13.5px;line-height:1.6}
+.apk-direct[hidden]{display:none!important}
+.apk-direct a{color:var(--heading);font-weight:700;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--accent-soft)}
+.apk-direct a:focus-visible{outline:3px solid var(--accent-soft);outline-offset:2px;border-radius:6px}
 @media (max-width:359px){
   .actions{flex-direction:column}
   .install{flex:0 0 auto;width:100%}
@@ -358,6 +362,9 @@ const YAWMI_RATINGS = {
           <span id="apk-primary-label">تنزيل</span>
         </a>
       </div>
+      <!-- لينك دائم لملف الـ APK: بيبان في الحالتين (تنزيل / افتح التطبيق)
+           عشان اللي التطبيق متثبت عنده يبقى عنده طريق مباشر للملف الجديد. -->
+      <p class="apk-direct" id="apk-direct-wrap"><a id="apk-direct" href="https://example.com/yawmi.apk">تحميل APK مباشر</a></p>
       <p class="apk-msg" id="apk-msg" role="status" hidden>ملف التطبيق لم يُنشر بعد. سيبدأ التحميل من هنا بمجرد رفع الملف النهائي.</p>
     </div>
 
@@ -546,6 +553,8 @@ const YAWMI_RATINGS = {
   var icOpen  = document.getElementById("ic-open");
   var msg     = document.getElementById("apk-msg");
   var note    = document.getElementById("apk-note");
+  var direct  = document.getElementById("apk-direct");
+  var directWrap = document.getElementById("apk-direct-wrap");
   var KEY     = "yawmi.downloaded";
   /* لو التطبيق مش متثبت على الجهاز، المسار ده هو اللي يفتح بدل تحميل APK تاني. */
   var NOT_INSTALLED = "#not-installed";
@@ -563,6 +572,7 @@ const YAWMI_RATINGS = {
      والعلم بتاع "نزّل قبل كده" ميتكتبش خالص. */
   if (!YAWMI_APK_READY) {
     if (note) note.hidden = true;
+    if (directWrap) directWrap.hidden = true;
     if (msg) msg.hidden = false;
     if (primary) {
       primary.setAttribute("aria-disabled", "true");
@@ -617,6 +627,9 @@ const YAWMI_RATINGS = {
     if (showNotInstalled()) return;
     if (seen && isAndroid) { setOpen(); } else { setDownload(); }
   }
+
+  /* اللينك المباشر دايمًا بيشاور على ملف الـ APK، في أي حالة للزرار الأساسي. */
+  if (direct) direct.setAttribute("href", YAWMI_APK_URL);
 
   render();
   window.addEventListener("hashchange", render);
